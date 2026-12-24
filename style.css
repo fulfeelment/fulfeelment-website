@@ -83,3 +83,22 @@ h1{font-size:clamp(42px,10vw,64px)}
 .intro{font-size:18px}
 .models h2{font-size:clamp(29px,7.5vw,40px)}
 }
+#fit{background:#edf7ff}
+.fit-link{display:inline-block;color:#005b9c;margin-top:20px}
+.fit-scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:40px 0}
+.fit-scenarios svg{display:block;width:88px;fill:none;stroke:#0066b5;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.fit-scenarios circle{fill:#edf7ff}
+.fit-scenarios .accent{stroke:var(--orange)}
+.fit-profile{background:white;display:grid;grid-template-columns:2fr 3fr;gap:7%;padding:clamp(24px,4vw,56px);border-top:4px solid var(--blue)}
+.fit-profile h3{font-size:clamp(30px,3vw,42px)}
+.fit-profile a{color:#a44100}
+.fit-profile dl{margin:0;padding-left:32px}
+.fit-profile dt{font-size:20px;font-weight:700;position:relative}
+.fit-profile dt:before{content:"";position:absolute;left:-30px;top:8px;width:14px;height:7px;border:solid #0072bc;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.fit-profile dd{margin:2px 0 18px;color:#545454}
+.fit-profile dd:last-child{margin:0}
+@media(max-width:900px){
+.fit-scenarios,.fit-profile{grid-template-columns:1fr;gap:26px}
+.fit-scenarios h3{margin:14px 0}
+.fit-scenarios p{margin:0}
+}
