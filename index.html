@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="mark.png">
 <link rel="apple-touch-icon" href="mark.png">
 <meta name="theme-color" content="#0090ff">
-<link rel="stylesheet" href="style.css?v=mensa1"></head>
+<link rel="stylesheet" href="style.css?v=contact1"></head>
 <body>
 <header><div class="wrap bar"><a class="logo" href="#"><img src="logo.png" width="651" height="156" alt="Fulfeelment — beyond fulfillment"></a>
 <nav><a href="#help">Where we help</a><a href="#approach">How we work</a><a href="#results">Client results</a></nav>
@@ -104,5 +104,30 @@
 <dt>Access to decision-makers</dt><dd>An executive sponsor makes time for candid advice and decisions the team can’t make alone.</dd>
 <dt>Working side by side</dt><dd>You invite us into planning sessions, reviews and user conversations so we can coach as the work happens.</dd>
 </dl></div></div></section>
-<section id="contact" class="dark"><div class="wrap"><small>Let’s talk</small><h2>What would you like your team to handle on its own?</h2><p>Tell us about the initiative and where you keep getting pulled in.</p><div class="actions"><a class="button" href="mailto:info@fulfeelment.com?subject=Discuss%20a%20technology%20initiative">info@fulfeelment.com ↗</a><a href="tel:+19728651475">+1 (972) 865-1475</a></div></div></section>
+<section id="contact" class="dark"><div class="wrap pair">
+<div><small>Let’s talk</small><h2>What would you like your team to handle on its own?</h2>
+<p>Tell us about the initiative and where you keep getting pulled in. We’ll follow up by email.</p>
+<div class="actions"><a href="mailto:info@fulfeelment.com">info@fulfeelment.com</a><a href="tel:+19728651475">+1 (972) 865-1475</a></div></div>
+<form action="https://formsubmit.co/info@fulfeelment.com" method="post" aria-labelledby="form-title">
+<h3 id="form-title">Start a conversation</h3>
+<input type="hidden" name="_subject" value="New inquiry from the Fulfeelment website">
+<input type="hidden" name="_next" value="https://fulfeelment.github.io/fulfeelment-website/thanks.html">
+<input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label for="name">Your name</label>
+<input id="name" name="name" required autocomplete="name" maxlength="100" pattern=".*\S.*" title="Enter your name">
+<label for="email">Email address</label>
+<input id="email" type="email" name="email" required autocomplete="email" maxlength="254">
+<label for="company">Company <span>(optional)</span></label>
+<input id="company" name="company" autocomplete="organization" maxlength="150">
+<label for="message">How can we help?</label>
+<textarea id="message" name="message" rows="4" required maxlength="4000"></textarea>
+<p>FormSubmit processes your details to email us your inquiry. Please leave out confidential information.</p>
+<button type="submit" class="button">Send message →</button>
+</form></div></section>
+<script>
+const messageField = document.getElementById('message');
+messageField.addEventListener('input', () => {
+  messageField.setCustomValidity(messageField.value && !messageField.value.trim() ? 'Please enter a message.' : '');
+});
+</script>
 </main><footer class="wrap"><a href="#" aria-label="Back to top"><img src="mark.png" width="44" alt=""></a><span>© Fulfeelment, LLC &nbsp; · &nbsp; Flower Mound, Texas</span></footer></body></html>

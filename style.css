@@ -134,3 +134,13 @@ h1{font-size:clamp(42px,10vw,64px)}
 .mensa-goals{padding:22px}
 .voices blockquote{font-size:21px}
 }
+#contact form{background:white;color:#303030;border-radius:12px;padding:clamp(20px,3vw,40px);min-width:0}
+#contact form h3{margin:0 0 22px}
+#contact label{display:block;font-weight:600;margin:14px 0 4px}
+#contact label span{font-weight:400;color:#555}
+#contact input:not([hidden]),#contact textarea{display:block;width:100%;padding:10px 12px;border:1px solid #748494;border-radius:5px;font:inherit;color:#222;resize:vertical}
+#contact form :focus-visible{outline:3px solid #0075bb;outline-offset:2px}
+#contact form p{color:#545454;font-size:14px}
+#contact button{background:#b44500;color:white;font:inherit;font-weight:600;cursor:pointer;border:none}
+#contact button:hover{background:#903700}
+.thanks{max-width:690px;padding:10vh 0}
