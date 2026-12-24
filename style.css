@@ -144,3 +144,8 @@ h1{font-size:clamp(42px,10vw,64px)}
 #contact button{background:#b44500;color:white;font:inherit;font-weight:600;cursor:pointer;border:none}
 #contact button:hover{background:#903700}
 .thanks{max-width:690px;padding:10vh 0}
+.contact-logo{display:block;width:min(100%,240px);height:auto;margin-bottom:24px}
+#contact button:disabled{background:#505e69;cursor:wait}
+#send-status:not(:empty){margin-top:14px;font-weight:600}
+#send-help{margin-top:8px;overflow-wrap:anywhere}
+#send-help a{color:#005d9e}
