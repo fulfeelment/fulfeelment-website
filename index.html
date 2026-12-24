@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="mark.png">
 <link rel="apple-touch-icon" href="mark.png">
 <meta name="theme-color" content="#0090ff">
-<link rel="stylesheet" href="style.css?v=contact2"></head>
+<link rel="stylesheet" href="style.css?v=contact3"></head>
 <body>
 <header><div class="wrap bar"><a class="logo" href="#"><img src="logo.png" width="651" height="156" alt="Fulfeelment — beyond fulfillment"></a>
 <nav><a href="#help">Where we help</a><a href="#approach">How we work</a><a href="#results">Client results</a></nav>
@@ -109,7 +109,7 @@
 <p>Tell us about the initiative and where you keep getting pulled in. We’ll follow up by email.</p>
 <div class="actions"><a href="mailto:info@fulfeelment.com">info@fulfeelment.com</a><a href="tel:+19728651475">+1 (972) 865-1475</a></div></div>
 <form action="https://formsubmit.co/info@fulfeelment.com" method="post" aria-labelledby="form-title">
-<img class="contact-logo" src="logo.png" width="651" height="156" alt="Fulfeelment — beyond fulfillment">
+<img class="contact-logo" src="logo.png" width="240" style="display:block;max-width:100%;height:auto;margin-bottom:24px" alt="Fulfeelment — beyond fulfillment">
 <h3 id="form-title">Start a conversation</h3>
 <input type="hidden" name="_subject" value="New inquiry from the Fulfeelment website">
 <input type="hidden" name="_next" value="https://fulfeelment.github.io/fulfeelment-website/thanks.html">
@@ -157,9 +157,9 @@ form.addEventListener('submit', async event => {
   fallback.hidden = true;
   statusLine.textContent = 'Please wait for confirmation.';
   const request = new AbortController();
-  const timeout = setTimeout(() => request.abort(), 45000);
+  const timeout = setTimeout(() => request.abort(), 120000);
   const reminder = setTimeout(() => {
-    statusLine.textContent = 'Still waiting for confirmation. Please leave this page open.';
+    statusLine.textContent = 'Still waiting for confirmation. Please leave this page open. This can take up to two minutes.';
   }, 8000);
   try {
     const response = await fetch('https://formsubmit.co/ajax/info@fulfeelment.com', {
