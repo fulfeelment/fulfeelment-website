@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Update static footers and test rollover
         run: |
           node <<'NODE'
@@ -26,7 +26,7 @@ jobs:
           const year = new Intl.DateTimeFormat('en-US', {timeZone:'America/Chicago', year:'numeric'});
           function update(html, date) {
             const marker = '2019–<time id="copyright-year">';
-            const matches = html.match(/2019–<time id="copyright-year">20[0-9]{2}</time>/g) || [];
+            const matches = html.match(new RegExp(marker + '20[0-9]{2}</time>', 'g')) || [];
             assert.equal(matches.length, 1, 'Expected one copyright range per page');
             return html.replace(matches[0], marker + year.format(date) + '</time>');
           }
