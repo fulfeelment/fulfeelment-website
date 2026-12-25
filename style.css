@@ -172,3 +172,17 @@ nav a[aria-current]{color:#a44100;text-decoration:underline}
 .journal+footer{border-top:1px solid #ccdbe6}
 @media(max-width:1150px){.bar nav{order:3;width:100%;justify-content:center;gap:10px 22px}}
 @media(max-width:740px){.posts{grid-template-columns:1fr}.bar nav{gap:6px 16px}.reading{padding-top:34px}.prose ul{padding-left:22px}}
+/* Coaching and Blog/Vlog */
+.bar nav{gap:10px 18px}
+.coach-note{border-left:4px solid var(--blue);padding:6px 0 6px 7%}
+.coach-note h2,.film h2{font-size:clamp(30px,3.2vw,44px)}
+.coaching .grid h3{margin-top:10px}
+.coach-quotes{align-items:start;margin-top:36px}
+.coach-quotes figure,.coach-quotes blockquote{margin:0}
+.coach-quotes blockquote{font:clamp(21px,2vw,25px)/1.5 Georgia,serif}
+.coach-quotes figcaption{margin-top:18px;font-weight:600;color:#005d9e}
+.film{border-bottom:1px solid #ccdbe6}
+.film iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-bottom:14px;background:#172f42}
+#contact select{width:100%;display:block;background:white;padding:10px;border:1px solid #748494;border-radius:5px;color:#222;font:inherit}
+@media(max-width:1200px){.bar nav{order:3;width:100%;justify-content:center}}
+@media(max-width:740px){.bar nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.bar nav a{font-size:clamp(12px,3.45vw,15px);padding:6px 0}.film>div,#contact form{min-width:0}}
