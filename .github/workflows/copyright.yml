@@ -1,0 +1,63 @@
+name: Refresh copyright year
+on:
+  schedule:
+    # January 1 at 00:07 Central, with a daily catch-up check.
+    - cron: '7 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/copyright.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: copyright-year
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update static footers and test rollover
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const year = new Intl.DateTimeFormat('en-US', {timeZone:'America/Chicago', year:'numeric'});
+          function update(html, date) {
+            const marker = '2019–<time id="copyright-year">';
+            const matches = html.match(/2019–<time id="copyright-year">20[0-9]{2}</time>/g) || [];
+            assert.equal(matches.length, 1, 'Expected one copyright range per page');
+            return html.replace(matches[0], marker + year.format(date) + '</time>');
+          }
+          const now = new Date();
+          const files = fs.readdirSync('.').filter(f => f.endsWith('.html'));
+          assert.ok(files.length >= 8);
+          for (const file of files) {
+            const html = fs.readFileSync(file, 'utf8');
+            const next = Number(year.format(now)) + 1;
+            const sample = update(html, new Date(Date.UTC(next, 0, 1, 6)));
+            assert.ok(sample.includes('2019–<time id="copyright-year">' + next + '</time>'));
+            const result = update(html, now);
+            if (result !== html) fs.writeFileSync(file, result);
+          }
+          console.log(files.length, 'footers checked for', year.format(now));
+          NODE
+      - name: Publish only when needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- '*.html'; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- ./*.html
+            git commit -m 'Refresh static copyright end year'
+            git push origin HEAD:main
+          else
+            year=$(TZ=America/Chicago date +%Y)
+            if curl -fsSL --max-time 30 https://fulfeelment.github.io/fulfeelment-website/ | grep -Fq "2019–<time id=\"copyright-year\">$year</time>"; then
+              echo 'Published year is current.'
+              exit 0
+            fi
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
