@@ -175,3 +175,10 @@ nav summary,nav>a{padding:8px 0}
 .coaching-stories blockquote{font:clamp(18px,1.5vw,21px)/1.55 Georgia,serif}
 .coaching-stories [role=tabpanel]{background:#edf7ff}
 .coaching-stories [role=tab][aria-selected=true]{background:#edf7ff}
+
+#founder{border-top:1px solid #dde5ee}
+.founder-photo{background:#edf7ff;overflow:hidden;border-radius:5px 70px 5px 5px;aspect-ratio:1.15;width:min(100%,523px);margin:auto}
+.founder-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:52% bottom;transform:scale(1.22);transform-origin:bottom center}
+.founder-more{margin-top:32px;border-top:1px solid #b8d3e6;padding-top:20px}
+.founder-more summary{color:#005d9e;cursor:pointer;font-weight:600}
+.founder-more p{max-width:75ch}
