@@ -166,3 +166,12 @@ nav summary,nav>a{padding:8px 0}
 .programs [role=tabpanel]{background:white;padding:32px 38px;border-radius:0 0 28px 0}
 .programs [role=tabpanel] p:last-child{margin-bottom:0}
 .programs :focus-visible{outline:3px solid #005d9e;outline-offset:2px}
+
+.coaching #testimonials figcaption{display:flex;align-items:center;gap:16px}
+.coaching #testimonials figcaption img{flex:none;border-radius:50%;object-fit:cover}
+.coaching-stories figure,.coaching-stories blockquote{margin:0}
+.coaching-stories figcaption{margin-bottom:18px;font-weight:600;color:#005d9e}
+.coaching-stories figcaption span span{display:block;font-size:16px;font-weight:400;color:#454545}
+.coaching-stories blockquote{font:clamp(18px,1.5vw,21px)/1.55 Georgia,serif}
+.coaching-stories [role=tabpanel]{background:#edf7ff}
+.coaching-stories [role=tab][aria-selected=true]{background:#edf7ff}
