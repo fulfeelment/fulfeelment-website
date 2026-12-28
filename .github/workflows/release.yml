@@ -1,0 +1,46 @@
+name: Review release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: review-release
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Version pages and run cache regression
+        run: |
+          node .github/release.cjs
+          node .github/cache-test.cjs
+      - name: Publish generated changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- ./*.html release.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Version preview assets and pages'
+            git push origin HEAD:main
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+      - name: Verify published bookmark and record release link
+        run: |
+          base="https://fulfeelment.github.io/fulfeelment-website/"
+          v=$(node -p "require('./release.json').version")
+          for attempt in {1..30}; do
+            if curl -fsSL --max-time 8 "${base}release.json?t=$(date +%s)" | grep -Fq "$v" &&
+               curl -fsSL --max-time 8 "${base}?v=$v" | grep -Fq "data-release=\"$v\""; then
+              echo "[Bookmark](${base}?review=latest) · [Release $v](${base}?v=$v)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1
