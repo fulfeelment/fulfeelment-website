@@ -203,7 +203,7 @@ nav summary,nav>a{padding:8px 0}
 .help-invite{margin-top:40px;border-top:1px solid #b5d2e7;padding-top:28px}
 .help-invite h3{margin:0}
 .help-invite .contact-actions{margin-top:16px}
-@media(min-width:901px){.grid.worries{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){#help .grid.worries{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.hero h1{font-size:clamp(30px,8.1vw,54px)}}
 @media(max-width:480px){
  .contact-actions{gap:8px}
@@ -212,3 +212,6 @@ nav summary,nav>a{padding:8px 0}
  .bar .button{font-size:14px;padding:9px}
 }
 @media(max-width:359px){.contact-actions .button{width:100%}.bar .logo img{width:44vw}}
+
+.coaching #career{padding-bottom:0}
+.coaching #choices{padding-top:44px}
