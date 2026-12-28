@@ -130,10 +130,11 @@ nav a[aria-current]{color:#a44100;text-decoration:underline}
 @media(max-width:1200px){.bar nav{order:3;width:100%;justify-content:center}}
 @media(max-width:740px){.film>div,#contact form{min-width:0}}
 
-nav details{position:relative}
-nav summary{cursor:pointer;list-style:none;font-weight:600}
+nav .service{display:flex;align-items:center;justify-content:center;position:relative}
+nav .service>a{font-weight:600;padding:8px 0}
+nav summary{cursor:pointer;list-style:none;display:grid;place-items:center;width:32px;min-height:40px}
 nav summary::-webkit-details-marker{display:none}
-nav summary:after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid #0066b5;border-bottom:2px solid #0066b5;transform:rotate(45deg);margin:0 2px 4px 9px}
+nav summary:after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid #0066b5;border-bottom:2px solid #0066b5;transform:rotate(45deg);margin-bottom:4px}
 nav details[open] summary:after{transform:rotate(225deg);margin-bottom:0}
 nav details>div{position:absolute;top:calc(100% + 12px);left:0;width:245px;background:white;border-top:3px solid var(--blue);box-shadow:0 12px 36px #132f482b;z-index:5;padding:8px}
 nav details a{display:block;padding:10px 12px;text-align:left}
@@ -141,7 +142,7 @@ nav details a:hover,nav details a:focus-visible{background:#edf7ff}
 nav summary:hover,nav details[open] summary{color:#005d9e}
 @media(max-width:740px){
 .bar nav{position:relative;display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:4px}
-nav details{position:static}
+nav .service{position:static}
 nav details>div{width:100%;top:100%}
 nav summary,nav>a{padding:8px 0}
 .intro{font-size:18px}
