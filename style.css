@@ -71,7 +71,7 @@ h1{font-size:clamp(42px,10vw,64px)}
 .voices{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:36px}
 .voices figure{margin:0;display:flex;flex-direction:column;justify-content:space-between;border-top:3px solid var(--blue);padding-top:24px}
 .voices figure+figure{border-color:var(--orange)}
-.voices blockquote{font:normal 24px/1.48 Georgia,serif;margin:0 0 28px}
+.voices blockquote{font-size:24px;line-height:1.48;margin:0 0 28px}
 .voices figcaption{display:flex;align-items:center;gap:16px;font-weight:700}
 .voices span{display:block;color:#545454;font-size:15px;font-weight:400}
 .voices img{border-radius:50%;object-fit:cover}
@@ -124,7 +124,7 @@ nav a[aria-current]{color:#a44100;text-decoration:underline}
 .coaching .grid h3{margin-top:10px}
 .coach-quotes{align-items:start;margin-top:36px}
 .coach-quotes figure,.coach-quotes blockquote{margin:0}
-.coach-quotes blockquote{font:clamp(21px,2vw,25px)/1.5 Georgia,serif}
+.coach-quotes blockquote{font-size:clamp(21px,2vw,25px);line-height:1.5}
 .coach-quotes figcaption{margin-top:18px;font-weight:600;color:#005d9e}
 .film{border-bottom:1px solid #ccdbe6}
 .film iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-bottom:14px;background:#172f42}
@@ -175,7 +175,7 @@ nav summary,nav>a{padding:8px 0}
 .coaching-stories figure,.coaching-stories blockquote{margin:0}
 .coaching-stories figcaption{margin-bottom:18px;font-weight:600;color:#005d9e}
 .coaching-stories figcaption span span{display:block;font-size:16px;font-weight:400;color:#454545}
-.coaching-stories blockquote{font:clamp(18px,1.5vw,21px)/1.55 Georgia,serif}
+.coaching-stories blockquote{font-size:clamp(18px,1.5vw,21px);line-height:1.55}
 .coaching-stories [role=tabpanel]{background:#edf7ff}
 .coaching-stories [role=tab][aria-selected=true]{background:#edf7ff}
 
