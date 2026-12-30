@@ -167,6 +167,7 @@ nav summary,nav>a{padding:8px 0}
 .programs [role=tab]:hover{background:#f8fcff}
 .programs [role=tab][aria-selected=true]{color:#005d9e;background:white;border-color:var(--orange)}
 .programs [role=tabpanel]{background:white;padding:32px 38px;border-radius:0 0 28px 0}
+#results .programs [role=tabpanel] p{max-width:94%}
 .programs [role=tabpanel] p:last-child{margin-bottom:0}
 .programs :focus-visible{outline:3px solid #005d9e;outline-offset:2px}
 

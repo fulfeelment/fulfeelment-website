@@ -1,3 +1,10 @@
+// Direct file previews need a filename where a web server would resolve the directory.
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[href="./"], a[href^="./#"]')) {
+    link.setAttribute('href', 'index.html' + link.hash);
+  }
+}
+
 (() => {
   const current = document.currentScript.dataset.release;
   if (!/^https?:$/.test(location.protocol)) return;
