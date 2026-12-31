@@ -238,3 +238,11 @@ nav summary,nav>a{padding:8px 0}
 @media(max-width:600px){#help .hook-title{gap:10px;align-items:flex-start}#help .hook-title .signal{width:40px!important;height:40px!important}}
 
 @media(min-width:901px){#help .worries article:nth-child(-n+2){display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:10px}#help .worries article:nth-child(-n+2) .hook-title{margin-bottom:0;align-self:start}}
+#contact #topic-label{margin:14px 0 4px;font-weight:600}
+#topic-label span{font-weight:400;color:#555}
+#topics{border:1px solid #748494;border-radius:5px;color:#222}
+#topics summary{cursor:pointer;padding:10px 12px}
+#topics[open] summary{background:#edf7ff}
+#contact #topics label{display:flex;gap:10px;align-items:center;font-weight:400;margin:0;padding:8px 12px;cursor:pointer;line-height:1.35}
+#contact #topics input[type=checkbox]{width:18px;height:18px;flex:none;margin:0;accent-color:#0066b5}
+#topics label:hover,#topics label:focus-within{background:#edf7ff}
