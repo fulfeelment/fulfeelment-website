@@ -216,3 +216,5 @@ nav summary,nav>a{padding:8px 0}
 
 .coaching #career{padding-bottom:0}
 .coaching #choices{padding-top:44px}
+
+@media(min-width:901px){#help .ai-rollout{grid-column:1/-1;text-align:center}#help .ai-rollout :is(h3,p){margin-inline:auto;max-width:60ch}}
