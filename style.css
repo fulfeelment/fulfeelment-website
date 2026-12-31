@@ -246,3 +246,14 @@ nav summary,nav>a{padding:8px 0}
 #contact #topics label{display:flex;gap:10px;align-items:center;font-weight:400;margin:0;padding:8px 12px;cursor:pointer;line-height:1.35}
 #contact #topics input[type=checkbox]{width:18px;height:18px;flex:none;margin:0;accent-color:#0066b5}
 #topics label:hover,#topics label:focus-within{background:#edf7ff}
+
+#help .help-heading{display:flex;align-items:center;gap:18px;margin:20px 0}
+#help .help-heading h2{margin:0;text-wrap:balance}
+#help .quick-links{display:flex;gap:4px}
+#help .quick-links a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#0078c8}
+#help .quick-links svg{width:30px;height:30px;fill:currentColor}
+#help .quick-links path{stroke:white;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none}
+#help .quick-links a:is(:hover,:focus-visible){color:#004695;background:#cdeaff;outline:2px solid currentColor}
+@media(max-width:600px){#help .help-heading{gap:4px}#help .quick-links{gap:0}#help .quick-links svg{width:26px;height:26px}}
+
+@media(max-width:600px){#help .help-heading{display:block;line-height:1}#help .help-heading h2{display:inline;text-wrap:wrap}#help .quick-links{display:inline-flex;vertical-align:middle;margin-left:8px;position:relative;top:-5px}}
