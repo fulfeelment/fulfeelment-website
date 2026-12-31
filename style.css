@@ -218,3 +218,23 @@ nav summary,nav>a{padding:8px 0}
 .coaching #choices{padding-top:44px}
 
 @media(min-width:901px){#help .ai-rollout{grid-column:1/-1;text-align:center}#help .ai-rollout :is(h3,p){margin-inline:auto;max-width:60ch}}
+
+#help .ai-rollout [stop-color="#885edb"]{stop-color:#0078d4}#help .ai-rollout [fill="#885edb"]{fill:#0078d4}
+#help .ai-rollout [stop-color="#e362f8"]{stop-color:#3dcbff}#help .ai-rollout [fill="#e362f8"]{fill:#3dcbff}
+#help .ai-rollout [stop-color="#8b52f4"]{stop-color:#008ce2}#help .ai-rollout [fill="#8b52f4"]{fill:#008ce2}
+#help .ai-rollout [stop-color="#3d35b1"]{stop-color:#004695}#help .ai-rollout [fill="#3d35b1"]{fill:#004695}
+#help .ai-rollout [stop-color="#f9dcfa"]{stop-color:#b3e0ff}#help .ai-rollout [fill="#f9dcfa"]{fill:#b3e0ff}
+#help .ai-rollout [stop-color="#f08af4"]{stop-color:#3dcbff}#help .ai-rollout [fill="#f08af4"]{fill:#3dcbff}
+#help .ai-rollout [stop-color="#9c6cfe"]{stop-color:#14b1ff}#help .ai-rollout [fill="#9c6cfe"]{fill:#14b1ff}
+#help .ai-rollout [stop-color="#4e44db"]{stop-color:#0068c6}#help .ai-rollout [fill="#4e44db"]{fill:#0068c6}
+#help .ai-rollout [stop-color="#ffa43d"]{stop-color:#3dcbff}#help .ai-rollout [fill="#ffa43d"]{fill:#3dcbff}
+#help .ai-rollout [stop-color="#fb5937"]{stop-color:#0068c6}#help .ai-rollout [fill="#fb5937"]{fill:#0068c6}
+#help .ai-rollout [stop-color="#ff8a69"]{stop-color:#14b1ff}#help .ai-rollout [fill="#ff8a69"]{fill:#14b1ff}
+#help .ai-rollout [stop-color="#ffcd0f"]{stop-color:#1ec8b0}#help .ai-rollout [fill="#ffcd0f"]{fill:#1ec8b0}
+#help .hook-title{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+#help .hook-title h3{margin:0;max-width:none}
+#help .hook-title .signal{flex:none}
+@media(min-width:901px){#help .ai-rollout .hook-title{justify-content:center}}
+@media(max-width:600px){#help .hook-title{gap:10px;align-items:flex-start}#help .hook-title .signal{width:40px!important;height:40px!important}}
+
+@media(min-width:901px){#help .worries article:nth-child(-n+2){display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:10px}#help .worries article:nth-child(-n+2) .hook-title{margin-bottom:0;align-self:start}}
