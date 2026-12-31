@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="mark.png?v=17827e073f6ab032">
 <link rel="apple-touch-icon" href="mark.png?v=17827e073f6ab032">
 <meta name="theme-color" content="#0090ff">
-<link rel="stylesheet" href="style.css?v=ff822a48badd4ee1"><script src="updates.js?v=e12349df93b46919" data-release="95f4facd9099bea9" defer></script></head>
+<link rel="stylesheet" href="style.css?v=ff822a48badd4ee1"><script src="updates.js?v=e12349df93b46919" data-release="e0b35b92162e5218" defer></script></head>
 <body>
 <header><div class="wrap bar"><a class="logo" href="#"><img src="logo.png?v=3c36f0e44c870f57" width="651" height="156" alt="Fulfeelment — beyond fulfillment"></a>
 <nav><div class="service"><a href="./">Consulting</a><details name="services"><summary aria-label="Consulting sections"></summary><div><a href="index.html">Overview</a><a href="#help">Where We Help</a><a href="#approach">How We Work</a><a href="#results">Client Results</a><a href="#testimonials">Client Testimonials</a><a href="#fit">Is There a Fit?</a></div></details></div><div class="service"><a href="coaching.html">Coaching</a><details name="services"><summary aria-label="Coaching sections"></summary><div><a href="coaching.html">Overview</a><a href="coaching.html#executive">Executive Coaching</a><a href="coaching.html#career">Career Coaching</a><a href="coaching.html#method">Career Analysis</a><a href="coaching.html#testimonials">Coaching Testimonials</a></div></details></div><a href="about.html">About Us</a><a href="blog.html">Blog/Vlog</a></nav>
@@ -104,7 +104,9 @@
 <div id="send-status" role="status" tabindex="-1"></div>
 <details id="send-help"><summary style="cursor:pointer">No email app? Copy your inquiry</summary>
 <p>Paste the details below into your webmail and send to <strong style="font-size:inherit" id="recipient"></strong>.</p>
-<textarea aria-label="Inquiry to copy" readonly rows="6" id="copy-text"></textarea></details>
+<textarea aria-label="Inquiry to copy" readonly rows="6" id="copy-text"></textarea>
+<button type="button" class="button" id="copy-all" style="margin-top:10px">Copy All</button>
+<div id="copy-status" role="status"></div></details>
 </form></div></section>
 <script>
 const form = document.querySelector('#contact form');
@@ -136,11 +138,27 @@ function draftData() {
   const body="Hi Fulfeelment team,\r\n\r\nI’m reaching out through your website about the following.\r\n\r\n"+fields.filter(([,v])=>v.trim()).map(([label,v])=>label+': '+v.trim()).join('\n').replace(/\r?\n/g,'\r\n');
   return {body, url:link.href + '?subject=Website%20inquiry' + '&body=' + encodeURIComponent(body)};
 }
-help.addEventListener('toggle',()=>{if(help.open) copy.value=draftData().body});
+const copyStatus=document.getElementById('copy-status');
+document.getElementById('copy-all').addEventListener('click',async()=>{
+  const text=copy.value;
+  try {
+    await navigator.clipboard.writeText(text);
+    if(copy.value===text) copyStatus.textContent='Inquiry copied.';
+  } catch {
+    copy.focus();
+    copy.select();
+    copyStatus.textContent='Text selected. Use your device’s Copy command.';
+  }
+});
+help.addEventListener('toggle',()=>{
+  copyStatus.textContent='';
+  if(help.open) copy.value=draftData().body;
+});
 form.addEventListener('input',()=>{
   const m=form.elements.message;
   m.setCustomValidity(m.value && !m.value.trim() ? 'Please enter a message.' : '');
   note.textContent='';
+  copyStatus.textContent='';
   if(help.open) copy.value=draftData().body;
 });
 form.addEventListener('submit',event=>{
