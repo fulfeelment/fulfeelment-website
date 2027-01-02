@@ -11,6 +11,7 @@ a:hover{text-decoration:underline}
 .logo img,footer img{display:block;height:auto}
 .logo img{width:clamp(180px,22vw,255px)}
 em{color:var(--orange)}
+.accent{color:#ff994f}
 b,nav a:hover{color:#0066b5}
 .button{background:#b44500;color:white;padding:13px 22px;border-radius:6px;display:inline-block}
 section{padding:86px 0}
@@ -103,6 +104,7 @@ nav a[aria-current]{color:#a44100;text-decoration:underline}
 .endlinks{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:40px 0}
 .blogintro{padding:54px 0 38px}
 .posts{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:60px 0}
+.posts article{border-top:0}
 .posts article:nth-child(even){border-color:var(--orange)}
 .posts a{text-decoration:none}
 .posts a:hover{text-decoration:underline}
@@ -126,11 +128,23 @@ nav a[aria-current]{color:#a44100;text-decoration:underline}
 .coach-quotes figure,.coach-quotes blockquote{margin:0}
 .coach-quotes blockquote{font-size:clamp(21px,2vw,25px);line-height:1.5}
 .coach-quotes figcaption{margin-top:18px;font-weight:600;color:#005d9e}
-.film{border-bottom:1px solid #ccdbe6}
+.film{}
+.posts .film{display:block;padding:0}
+.posts .film h2{font-size:clamp(27px,3vw,38px)}
 .film iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-bottom:14px;background:#172f42}
+.video-link{color:var(--orange)}
+.video-link:hover{color:#903700}
+dialog{width:min(900px,calc(100% - 32px));border:0;border-radius:8px;padding:20px;box-shadow:0 16px 60px #132f4866}
+dialog::backdrop{background:#132f4888}
+.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:14px}
+.dialog-bar h2{margin:0;font-size:clamp(24px,3vw,36px)}
+.dialog-close{background:transparent;border:0;color:#303030;font-size:32px;line-height:1;cursor:pointer;padding:2px 8px}
+dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#172f42}
+dialog>a{display:inline-block;margin-top:12px}
 #contact select{width:100%;display:block;background:white;padding:10px;border:1px solid #748494;border-radius:5px;color:#222;font:inherit}
 @media(max-width:1200px){.bar nav{order:3;width:100%;justify-content:center}}
 @media(max-width:740px){.film>div,#contact form{min-width:0}}
+@media(max-width:740px){.posts .film{grid-template-columns:1fr;gap:26px}}
 
 nav .service{display:flex;align-items:center;justify-content:center;position:relative}
 nav .service>a{font-weight:600;padding:8px 0}
