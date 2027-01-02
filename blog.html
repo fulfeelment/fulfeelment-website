@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="mark.png?v=17827e073f6ab032">
 <link rel="apple-touch-icon" href="mark.png?v=17827e073f6ab032">
 <meta name="theme-color" content="#0090ff">
-<link rel="stylesheet" href="style.css?v=bda74e47bcc5f7bf"><script src="updates.js?v=e12349df93b46919" data-release="9fcdade591453ca4" defer></script></head>
+<link rel="stylesheet" href="style.css?v=bda74e47bcc5f7bf"><script src="updates.js?v=e12349df93b46919" data-release="6271c6e17505928c" defer></script></head>
 <body>
 <header><div class="wrap bar"><a class="logo" href="./#"><img src="logo.png?v=3c36f0e44c870f57" width="651" height="156" alt="Fulfeelment — beyond fulfillment"></a>
 <nav><div class="service"><a href="./">Consulting</a><details name="services"><summary aria-label="Consulting sections"></summary><div><a href="index.html">Overview</a><a href="./#help">Where We Help</a><a href="./#approach">How We Work</a><a href="./#results">Client Results</a><a href="./#testimonials">Client Testimonials</a><a href="./#fit">Is There a Fit?</a></div></details></div><div class="service"><a href="coaching.html">Coaching</a><details name="services"><summary aria-label="Coaching sections"></summary><div><a href="coaching.html">Overview</a><a href="coaching.html#executive">Executive Coaching</a><a href="coaching.html#career">Career Coaching</a><a href="coaching.html#method">Career Analysis</a><a href="coaching.html#testimonials">Coaching Testimonials</a></div></details></div><a href="about.html">About Us</a><a aria-current="page" href="blog.html">Blog/Vlog</a></nav>
@@ -16,7 +16,21 @@
 <article><div class="byline"><time datetime="2024-05-01">May 1, 2024</time> · Narayan Srinivasan</div><h2><a href="meaningful-change-adoption-for-program-success.html">Meaningful Change Adoption for Program Success</a></h2><p>Who decides whether a change is meaningful? Consider how sponsors, customers, and the people doing the work experience the same initiative.</p></article>
 <article class="film" id="career-video"><div><div class="byline"><time datetime="2023-04-29">April 29, 2023</time> · Narayan Srinivasan · Video</div><h2><a class="video-link" href="#career-video-dialog" data-dialog-open>Fulfeelment Career Analysis Method</a></h2><p>How do your key strengths align with the work you do? An introduction to Fulfeelment LLC’s career analysis process.</p></div></article>
 <dialog id="career-video-dialog" aria-labelledby="career-video-title"><div class="dialog-bar"><h2 id="career-video-title">Fulfeelment Career Analysis Method</h2><button class="dialog-close" type="button" command="close" commandfor="career-video-dialog" aria-label="Close video">×</button></div><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/cR74G4sxR0g" title="Fulfeelment Career Analysis Method" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=cR74G4sxR0g">Watch on YouTube</a></dialog>
-<script>document.querySelectorAll('[data-dialog-open]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();document.getElementById(link.hash.slice(1)).showModal()}));</script>
+<script>
+const videoLink = document.querySelector('[data-dialog-open]');
+const videoDialog = document.getElementById(videoLink.hash.slice(1));
+const player = videoDialog.querySelector('iframe');
+const fallbackLink = videoDialog.querySelector('a');
+player.remove();
+videoLink.addEventListener('click', event => {
+  event.preventDefault();
+  fallbackLink.before(player);
+  videoDialog.showModal();
+});
+videoDialog.addEventListener('close', () => {
+  if (!videoDialog.open) player.remove();
+});
+</script>
 <article><div class="byline"><time datetime="2023-02-07">February 7, 2023</time> · Narayan Srinivasan</div><h2><a href="a-step-back-is-not-a-setback.html">A step back is not a setback</a></h2><p>After a layoff, how do you decide whether to return to familiar work, try a different field or give an idea of your own a chance?</p></article>
 <article><div class="byline"><time datetime="2021-02-03">February 3, 2021</time> · Narayan Srinivasan</div><h2><a href="fulfeelment.html">What is Fulfeelment?</a></h2><p>Narayan Srinivasan explores what feelings tell us about our strengths, aspirations, and the choices we make at work.</p></article>
 <article><div class="byline"><time datetime="2021-02-03">February 3, 2021</time> · Narayan Srinivasan</div><h2><a href="itpmconsiderations.html">IT Project Management Considerations</a></h2><p>A planning checklist for complex IT projects, from stakeholder expectations and regulatory timelines to architecture and integrations.</p></article>
